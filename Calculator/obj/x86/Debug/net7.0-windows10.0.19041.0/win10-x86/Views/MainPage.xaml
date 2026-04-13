@@ -1,0 +1,73 @@
+﻿<Page
+    x:Class="Calculator.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBox Text="{Binding Display, Mode=TwoWay}"
+                 FontSize="64" 
+                 FontWeight="Bold"
+                 TextAlignment="Right"
+                 IsReadOnly="True"
+                 Margin="5"
+                 Padding="10"
+                 VerticalAlignment="Center"/>
+
+        <Grid Grid.Row="1" Margin="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.Resources>
+                <Style TargetType="Button">
+                    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                    <Setter Property="VerticalAlignment" Value="Stretch"/>
+                    <Setter Property="FontSize" Value="36"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Margin" Value="1"/>
+                    <Setter Property="Padding" Value="0"/>
+                </Style>
+            </Grid.Resources>
+
+            <Button Content="7" Command="{Binding ButtonCommand}" CommandParameter="7"/>
+            <Button Content="8" Grid.Column="1" Command="{Binding ButtonCommand}" CommandParameter="8"/>
+            <Button Content="9" Grid.Column="2" Command="{Binding ButtonCommand}" CommandParameter="9"/>
+            <Button Content="/" Grid.Column="3" Command="{Binding ButtonCommand}" CommandParameter="/"/>
+
+            <Button Content="4" Grid.Row="1" Command="{Binding ButtonCommand}" CommandParameter="4"/>
+            <Button Content="5" Grid.Row="1" Grid.Column="1" Command="{Binding ButtonCommand}" CommandParameter="5"/>
+            <Button Content="6" Grid.Row="1" Grid.Column="2" Command="{Binding ButtonCommand}" CommandParameter="6"/>
+            <Button Content="*" Grid.Row="1" Grid.Column="3" Command="{Binding ButtonCommand}" CommandParameter="*"/>
+
+            <Button Content="1" Grid.Row="2" Command="{Binding ButtonCommand}" CommandParameter="1"/>
+            <Button Content="2" Grid.Row="2" Grid.Column="1" Command="{Binding ButtonCommand}" CommandParameter="2"/>
+            <Button Content="3" Grid.Row="2" Grid.Column="2" Command="{Binding ButtonCommand}" CommandParameter="3"/>
+            <Button Content="-" Grid.Row="2" Grid.Column="3" Command="{Binding ButtonCommand}" CommandParameter="-"/>
+
+            <Button Content="0" Grid.Row="3" Command="{Binding ButtonCommand}" CommandParameter="0"/>
+            <Button Content="C" Grid.Row="3" Grid.Column="1" Command="{Binding ButtonCommand}" CommandParameter="C" Foreground="Red"/>
+            <Button Content="=" Grid.Row="3" Grid.Column="2" Command="{Binding ButtonCommand}" CommandParameter="="/>
+            <Button Content="+" Grid.Row="3" Grid.Column="3" Command="{Binding ButtonCommand}" CommandParameter="+"/>
+
+        </Grid>
+    </Grid>
+</Page>
+
